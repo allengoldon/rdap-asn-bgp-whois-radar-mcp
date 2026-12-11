@@ -1,0 +1,128 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Normalized RDAP, ASN, RPKI & Brand/KYB Domain Trust Profiles",
+      "transformation": {
+        "fields": [
+          "target",
+          "target_type",
+          "trust_score",
+          "trust_tier",
+          "registrar_name",
+          "registrar_iana_id",
+          "registered_at",
+          "expires_at",
+          "registration_age_years",
+          "expiry_countdown_days",
+          "expiry_status",
+          "epp_status_label",
+          "dnssec_state",
+          "primary_ip",
+          "announced_prefix",
+          "asn_label",
+          "asn_holder",
+          "asn_country",
+          "rpki_status",
+          "asn_total_announced_prefixes",
+          "nameservers_label",
+          "source_feeds_label"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "target": {
+            "label": "Target",
+            "format": "text"
+          },
+          "target_type": {
+            "label": "Type",
+            "format": "text"
+          },
+          "trust_score": {
+            "label": "KYB Trust (0-100)",
+            "format": "number"
+          },
+          "trust_tier": {
+            "label": "Trust Tier",
+            "format": "text"
+          },
+          "registrar_name": {
+            "label": "Registrar / RIR",
+            "format": "text"
+          },
+          "registrar_iana_id": {
+            "label": "IANA ID",
+            "format": "text"
+          },
+          "registered_at": {
+            "label": "Registered At",
+            "format": "text"
+          },
+          "expires_at": {
+            "label": "Expires At",
+            "format": "text"
+          },
+          "registration_age_years": {
+            "label": "Age (Yrs)",
+            "format": "number"
+          },
+          "expiry_countdown_days": {
+            "label": "Expiry (Days)",
+            "format": "number"
+          },
+          "expiry_status": {
+            "label": "Expiry State",
+            "format": "text"
+          },
+          "epp_status_label": {
+            "label": "EPP Status",
+            "format": "text"
+          },
+          "dnssec_state": {
+            "label": "DNSSEC",
+            "format": "text"
+          },
+          "primary_ip": {
+            "label": "Primary IP",
+            "format": "text"
+          },
+          "announced_prefix": {
+            "label": "BGP Prefix",
+            "format": "text"
+          },
+          "asn_label": {
+            "label": "ASN",
+            "format": "text"
+          },
+          "asn_holder": {
+            "label": "ASN Holder",
+            "format": "text"
+          },
+          "asn_country": {
+            "label": "Country",
+            "format": "text"
+          },
+          "rpki_status": {
+            "label": "RPKI State",
+            "format": "text"
+          },
+          "asn_total_announced_prefixes": {
+            "label": "Announced Prefixes",
+            "format": "number"
+          },
+          "nameservers_label": {
+            "label": "Nameservers",
+            "format": "text"
+          },
+          "source_feeds_label": {
+            "label": "Sources",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

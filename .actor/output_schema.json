@@ -1,0 +1,22 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Official RDAP + RIPEstat ASN/RPKI & DNS Radar Output",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Run Summary (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "brief": {
+      "type": "string",
+      "title": "RDAP & ASN KYB Trust Brief (Markdown)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RDAP_ASN_BRIEF.md"
+    },
+    "records": {
+      "type": "string",
+      "title": "Normalized Zero-PII RDAP, ASN & RPKI Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

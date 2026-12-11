@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "currency": "USD",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": [
+    {
+      "eventName": "actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once when an Official RDAP + RIPEstat ASN/RPKI & DNS Radar run initializes.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "rdap-asn-query",
+      "title": "Official RDAP / RIPEstat / DoH Query",
+      "description": "Charged per official unauthenticated public JSON API query executed against IANA/RIR RDAP, RIPEstat, or Google Public DNS (dns.google).",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "domain-asn-record-emitted",
+      "title": "Zero-PII RDAP & ASN Trust Profile Emitted",
+      "description": "Charged per Zero-PII scrubbed, Brand/KYB scored domain, IP, or ASN profile record emitted.",
+      "priceUsd": 0.002,
+      "priceMicroUsd": 2000
+    }
+  ]
+}

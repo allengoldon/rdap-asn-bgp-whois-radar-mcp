@@ -1,0 +1,109 @@
+{
+  "title": "Official RDAP + RIPEstat ASN/RPKI & DNS Radar Input",
+  "description": "Query strictly official unauthenticated public JSON APIs (IANA/RIR RDAP, RIPEstat network-info/rpki-validation/announced-prefixes, and Google Public DNS dns.google/resolve) with DNS-pinned HTTPS SSRF allowlist, 32 MiB bounded reads, and Zero-PII scrubbing to compute registration age, expiry countdown, EPP locks, DNSSEC/RPKI state, ASN holder & prefix announcements, Brand/KYB Domain Trust Score (0-100), and RDAP_ASN_BRIEF.md.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "targets": {
+      "title": "Target Domains, Public IPs, or ASNs",
+      "type": "array",
+      "description": "List of public non-private domains (e.g. 'cloudflare.com', 'example.com'), public IPv4/IPv6 addresses (e.g. '1.1.1.1'), or ASNs (e.g. 'AS13335'). Loopback, RFC 1918 private, link-local, CGNAT, and cloud IMDS targets are strictly blocked.",
+      "editor": "stringList",
+      "default": [
+        "example.com",
+        "cloudflare.com",
+        "1.1.1.1"
+      ],
+      "prefill": [
+        "example.com",
+        "cloudflare.com",
+        "1.1.1.1"
+      ]
+    },
+    "includeDnsResolution": {
+      "title": "Include Google DoH DNS & Email Auth Checks",
+      "type": "boolean",
+      "description": "When true, queries https://dns.google/resolve for A, AAAA, NS, MX, TXT, and DMARC records plus DNSSEC AD validation and primary IP resolution.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeRpkiAndPrefixes": {
+      "title": "Include RIPEstat ASN, RPKI & Prefix Announcements",
+      "type": "boolean",
+      "description": "When true, queries https://stat.ripe.net/data/network-info/data.json, /rpki-validation/data.json, /announced-prefixes/data.json, and /as-overview/data.json.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "expiryWarningDays": {
+      "title": "Domain Expiry Warning Threshold (Days)",
+      "type": "integer",
+      "description": "Number of days before expiration to classify a domain as EXPIRING_SOON (7-180).",
+      "editor": "number",
+      "default": 30,
+      "minimum": 7,
+      "maximum": 180
+    },
+    "minTrustScore": {
+      "title": "Minimum Brand/KYB Trust Score (0-100)",
+      "type": "number",
+      "description": "Optional filter to emit only targets meeting at least this Brand/KYB Domain & Network Trust Score.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100
+    },
+    "requireDnssec": {
+      "title": "Require DNSSEC Signed (Domains Only)",
+      "type": "boolean",
+      "description": "Optional filter to emit only DNSSEC-signed targets (or IP/ASN records when off).",
+      "editor": "checkbox",
+      "default": false
+    },
+    "requireRpkiValid": {
+      "title": "Require RPKI Valid State",
+      "type": "boolean",
+      "description": "Optional filter to emit only targets whose primary BGP prefix passes RPKI ROA validation ('valid').",
+      "editor": "checkbox",
+      "default": false
+    },
+    "sortBy": {
+      "title": "Ranking Sort Order",
+      "type": "string",
+      "description": "Sort profiles by trust_score_desc, registration_age_desc, expiry_countdown_asc, or announced_prefixes_desc.",
+      "editor": "select",
+      "enum": [
+        "trust_score_desc",
+        "registration_age_desc",
+        "expiry_countdown_asc",
+        "announced_prefixes_desc"
+      ],
+      "default": "trust_score_desc"
+    },
+    "maxResults": {
+      "title": "Max Profiles to Emit",
+      "type": "integer",
+      "description": "Maximum normalized Zero-PII RDAP/ASN profiles emitted to the dataset (1-50).",
+      "editor": "number",
+      "default": 25,
+      "prefill": 25,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "userAgent": {
+      "title": "Custom Descriptive User-Agent",
+      "type": "string",
+      "description": "Optional descriptive User-Agent header sent to official RDAP, RIPEstat, and Google DNS APIs.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxBudgetCents": {
+      "title": "Optional Budget Cap (USD Cents)",
+      "type": "integer",
+      "description": "Optional soft budget cap in US cents (for example: 25 means $0.25). Leave at 0 to inherit Apify platform spending limits.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}
