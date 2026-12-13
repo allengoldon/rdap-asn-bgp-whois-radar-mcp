@@ -13,5 +13,15 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "seoTitle": "RDAP WHOIS, BGP RPKI & Domain KYB Trust MCP",
+  "seoDescription": "Zero-config MCP for IANA/RIR RDAP WHOIS, RIPEstat BGP/RPKI validation, and Google DoH DNS. Audits domain age, expiry, DNSSEC, and KYB trust with no API keys.",
+  "categories": [
+    "MCP_SERVER",
+    "DEVELOPER_TOOLS",
+    "BUSINESS",
+    "AI"
+  ],
+  "readme": "../README.md",
+  "webServerMcpPath": "/mcp"
 }
