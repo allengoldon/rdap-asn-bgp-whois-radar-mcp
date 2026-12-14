@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.allengoldon/rdap-asn-bgp-whois-radar-mcp",
+  "title": "IANA/RIR RDAP + RIPEstat ASN/RPKI & Google DNS KYB Trust Radar MCP",
+  "description": "Queries official IANA/RIR RDAP (rdap.org), RIPEstat (network-info, rpki-validation), and Google...",
+  "version": "0.1.1",
+  "websiteUrl": "https://apify.com/devpulse_labs/rdap-asn-bgp-whois-radar-mcp",
+  "repository": {
+    "url": "https://github.com/allengoldon/rdap-asn-bgp-whois-radar-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?actors=devpulse_labs/rdap-asn-bgp-whois-radar-mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <APIFY_TOKEN> from apify.com",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {apify_token}",
+          "variables": {
+            "apify_token": {
+              "description": "Apify API token",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
