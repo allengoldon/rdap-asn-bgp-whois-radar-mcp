@@ -2,6 +2,12 @@
 
 Query strictly official unauthenticated public JSON APIs (**IANA/RIR RDAP** via `rdap.org` / Verisign / ARIN / RIPE / APNIC, **RIPEstat** `network-info` / `rpki-validation` / `announced-prefixes` / `as-overview`, and **Google Public DNS** `dns.google/resolve`) with **Zero scraping**, **Zero CAPTCHA**, **DNS-pinned HTTPS SSRF protection**, and **Zero-PII scrubbing** — packaged as an **Apify Store Actor (Pay-Per-Event)**, zero-dependency Python CLI, and **Hosted/Stdio Model Context Protocol (MCP) Server** (`uvx` zero-clone ready).
 
+> **Run 24×7 Hosted or Upgrade Your Workflow:**
+> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/rdap-asn-bgp-whois-radar-mcp`)](https://apify.com/devpulse_labs/rdap-asn-bgp-whois-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/rdap-asn-bgp-whois-radar-mcp) · [GitHub Source](https://github.com/allengoldon/rdap-asn-bgp-whois-radar-mcp)
+> - **Need Audit-Ready White-Label Domain KYB & SOC 2 Compliance Dossiers?** → [**DevSecOps & Vendor KYB Evidence Pack ($29 Solo / $59 Team)**](https://havsoul.gumroad.com/l/devsecops-evidence-pack) · [**Live White-Label Dossier Preview (`Cmd/Ctrl+P` → PDF)**](https://allengoldon.github.io/previews/devsecops-compliance-dossier.html)
+> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
+> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+
 Built for **KYB/vendor risk analysts, brand-protection teams, SecOps/NetOps engineers, and autonomous diligence agents** needing verified domain registration age, expiry countdown, registrar & EPP lock posture, DNSSEC/RPKI validation state, ASN holder & BGP prefix announcements, and a deterministic **0–100 Brand/KYB Domain Trust Score**.
 
 ---
